@@ -17,6 +17,11 @@ async def start(message: Message):
     await message.answer(f"Salom, {message.from_user.full_name}!")
 
 
+
+@dp.message()
+async def start(message: Message):
+    await message.answer(message.text)
+
 async def main():
     bot = Bot(token=BOT_TOKEN)
     await dp.start_polling(bot)
